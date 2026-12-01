@@ -11,9 +11,18 @@
 @media(max-width:1000px){.workspace{grid-template-columns:1fr}.table-wrap{max-height:520px}.history{max-height:260px}}
 @media(max-width:640px){.page{padding:15px 11px 25px}.top{align-items:flex-start;flex-direction:column}.hero{align-items:flex-start;flex-direction:column}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:11px}}
 </style>
+
+<style id="streetlens-consistent-branding">
+.brand.streetlens-brand-lockup{display:flex;align-items:center;gap:0;font-family:Outfit,Inter,Arial,sans-serif;font-size:inherit;letter-spacing:normal}
+.streetlens-brand-icon{width:36px;height:36px;flex:0 0 36px;margin-right:9px;display:block}
+.streetlens-wordmark{display:inline-flex;align-items:baseline;font-family:Outfit,Inter,sans-serif;font-size:25px;font-weight:800;letter-spacing:-1.1px;line-height:1;white-space:nowrap}
+.streetlens-word-street{color:#a9c0d0!important}.streetlens-word-lens{color:#278ce2!important}
+.brand.streetlens-brand-lockup small{margin-left:10px;color:var(--muted);font:500 11px Inter,Arial,sans-serif;white-space:nowrap}
+@media(max-width:640px){.brand.streetlens-brand-lockup small{display:none}.streetlens-brand-icon{width:31px;height:31px;flex-basis:31px}.streetlens-wordmark{font-size:22px}}
+</style>
 </head>
 <body><main class="page">
-<header class="top"><div class="brand">StreetLens <small>· Score management</small></div><nav class="actions"><a class="link" href="{{ url_for('map_home') }}">⌖ Map</a><a class="link" href="{{ url_for('dashboard') }}">← Dashboard</a><a class="link" href="{{ url_for('road_ranking') }}">Road ranking</a><form action="{{ url_for('logout') }}" method="post"><button class="link" type="submit">Sign out</button></form></nav></header>
+<header class="top"><div class="brand streetlens-brand-lockup"><svg class="streetlens-brand-icon" viewBox="0 0 48 48" role="img" aria-label="StreetLens logo"><circle cx="21" cy="19" r="14" fill="#eaf3f7" stroke="#20394b" stroke-width="4"/><circle cx="21" cy="19" r="10" fill="#d8edf5"/><path d="M14 25c3-6 7-10 13-12M15 27c5-3 10-3 14-1" fill="none" stroke="#4d9ed0" stroke-width="2.5" stroke-linecap="round"/><path d="M18 28 8 40c-1.5 1.8 0 4 2 3l13-10" fill="#287eae" stroke="#20394b" stroke-width="3" stroke-linejoin="round"/><path d="M18 24c2-4 4-6 7-8" fill="none" stroke="#e7b938" stroke-width="2" stroke-linecap="round"/></svg><span class="streetlens-wordmark"><span class="streetlens-word-street">Street</span><span class="streetlens-word-lens">Lens</span></span><small>· Score management</small></div><nav class="actions"><a class="link" href="{{ url_for('map_home') }}">⌖ Map</a><a class="link" href="{{ url_for('dashboard') }}">← Dashboard</a><a class="link" href="{{ url_for('road_ranking') }}">Road ranking</a><form action="{{ url_for('logout') }}" method="post"><button class="link" type="submit">Sign out</button></form></nav></header>
 <section class="hero"><div><div class="eyebrow">Data maintenance · PCI / SDI</div><h1>Score management</h1><p>Update pavement scores road by road or import a CSV. Every successful change creates a complete revision so you can restore a previous score set if needed.</p></div><a class="btn" href="{{ url_for('static', filename='data/score_upload_template.csv') }}">↓ Download CSV template</a></section>
 {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
 <section class="summary">
