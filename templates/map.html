@@ -613,6 +613,15 @@ html.streetlens-map-first #mapModal .maplibregl-ctrl-attrib a{color:#c0d8d0!impo
   .streetlens-left-column .streetlens-main-map-card{height:300px!important;min-height:300px!important;max-height:300px!important}
 }
 </style>
+
+<style id="streetlens-consistent-branding">
+.streetlens-brand-lockup{display:flex!important;align-items:center!important;gap:0!important}
+.streetlens-brand-icon{width:36px;height:36px;flex:0 0 36px;margin-right:9px;display:block}
+.streetlens-wordmark{display:inline-flex;align-items:baseline;font-family:Outfit,Inter,sans-serif;font-size:25px;font-weight:800;letter-spacing:-1.1px;line-height:1}
+.streetlens-word-street{color:#a9c0d0!important}.streetlens-word-lens{color:#278ce2!important}
+.streetlens-brand-subtitle{margin-left:10px;color:#929da4;font-size:12px;font-weight:500}
+@media(max-width:620px){.streetlens-brand-subtitle{display:none}.streetlens-brand-icon{width:31px;height:31px;flex-basis:31px}.streetlens-wordmark{font-size:22px}}
+</style>
 </head>
 <body>
 
@@ -624,11 +633,7 @@ html.streetlens-map-first #mapModal .maplibregl-ctrl-attrib a{color:#c0d8d0!impo
 
     <header class="header">
 
-        <div class="header-brand">
-            <strong>StreetLens</strong>
-            <span>·</span>
-            <span>Pavement Condition</span>
-        </div>
+        <div class="header-brand streetlens-brand-lockup"><svg class="streetlens-brand-icon" viewBox="0 0 48 48" role="img" aria-label="StreetLens logo"><circle cx="21" cy="19" r="14" fill="#eaf3f7" stroke="#20394b" stroke-width="4"/><circle cx="21" cy="19" r="10" fill="#d8edf5"/><path d="M14 25c3-6 7-10 13-12M15 27c5-3 10-3 14-1" fill="none" stroke="#4d9ed0" stroke-width="2.5" stroke-linecap="round"/><path d="M18 28 8 40c-1.5 1.8 0 4 2 3l13-10" fill="#287eae" stroke="#20394b" stroke-width="3" stroke-linejoin="round"/><path d="M18 24c2-4 4-6 7-8" fill="none" stroke="#e7b938" stroke-width="2" stroke-linecap="round"/></svg><span class="streetlens-wordmark"><span class="streetlens-word-street">Street</span><span class="streetlens-word-lens">Lens</span></span><span class="streetlens-brand-subtitle">· Pavement Condition</span></div>
 
 
         <div class="header-actions-only">
